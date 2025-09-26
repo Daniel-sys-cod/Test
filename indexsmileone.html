@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLBB SmileOne</title>
+  <style>
+    /* Make iframe take full screen */
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe src="https://www.smile.one/merchant/mobilelegends?source=googleads" id="mlbbFrame"></iframe>
+
+  <script>
+    // Try to remove logo inside iframe (only works if same origin)
+    const iframe = document.getElementById('mlbbFrame');
+    iframe.onload = () => {
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const logo = doc.querySelector('img'); // adjust selector if known
+        if (logo) logo.style.display = 'none';
+      } catch (e) {
+        console.log('Cannot access iframe content due to cross-origin restrictions.');
+      }
+    };
+  </script>
+</body>
+</html>
